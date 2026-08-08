@@ -1,23 +1,80 @@
+.cane {
+	position: absolute;
+	left: 0%;
+	top: 75%
+}
+
+.linea_verticale {
+    position: absolute;
+    left: 85%;              /* attaccato a sinistra */
+    top: 70%;             /* metà pagina */
+    transform: translateY(-50%); /* lo centra verticalmente */
+
+    width: 170px;
+    background: #293d3d;
+    border: 1px solid white;
+
+    padding: 10px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+
+    overflow-wrap: break-word;
+}
+
+
 .cioccolato {
     color: chocolate;
     font-family: Impact;
-    text-align: center;
+    position: absolute;
+	left: 0%;
 }
 
 .cioccolato2 {
-    margin-right: 50px;
-    margin-top: 10px;
+	position: absolute;
+	left: 0%;
+	top: 90%;
 }
 
 .bianco {
     color: gray;
     font-family: cursive;
     text-align: center;
+
+    width: 400px;
+    height: 27px; 
+    border-radius: 15px;
+    background: #2F4F4F;
+    transition: transform 0.2s ease;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.bianco:hover {
+    transform: scale(1.05);
 }
 
 .battuta {
-    font-size: 9px;
+    font-size: 20px;
     margin-top: 10px;
+}
+
+.immagine {
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+    margin-right: 1700px;
+}
+
+.immagine:hover {
+    transform: scale(1.05);
 }
 
 body {
@@ -49,8 +106,6 @@ html {
     pointer-events: none;
 }
 
-
-
 .esci-sinistra {
     animation: slideLeft 0.8s ease forwards;
 }
@@ -60,40 +115,20 @@ html {
 }
 
 @keyframes slideLeft {
-    from { 
-        transform: translateX(0); 
-        opacity: 1; 
-    }
-    to { 
-        transform: translateX(-150%); 
-        opacity: 0; 
-    }
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-150%); opacity: 0; }
 }
 
-/*animazione transizione*/
 .scritta-lenta {
     animation: slideLeftSlow 2.5s ease forwards;
 }
 
 @keyframes slideLeftSlow {
-    from { 
-        transform: translateX(0); 
-        opacity: 1; 
-    }
-    to { 
-        transform: translateX(-60%); 
-        opacity: 1; 
-    }
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-60%); opacity: 1; }
 }
 
-
 @keyframes slideLeftFast {
-    from { 
-        transform: translateX(-60%); 
-        opacity: 1; 
-    }
-    to { 
-        transform: translateX(-200%); 
-        opacity: 0; 
-    }
+    from { transform: translateX(-60%); opacity: 1; }
+    to { transform: translateX(-200%); opacity: 0; }
 }

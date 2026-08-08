@@ -42,35 +42,35 @@ function coriandoli() {
     }
 }
 
+// ENTER attiva controlla()
+document.getElementById("campo").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        controlla();
+    }
+});
+
 document.getElementById("inizioQuizBtn").addEventListener("click", function() {
 
-    // suono
     document.getElementById("suonoInizio").play();
 
-    // tutti gli elementi della schermata 1
     let elementi = document.querySelectorAll("#schermata1 *");
 
-    // FASE 1: gli altri elementi escono normalmente
     elementi.forEach(el => {
         if (el.id !== "messaggioTransizione") {
             el.classList.add("esci-sinistra");
         }
     });
 
-    // FASE 2: la scritta rallenta
     let scritta = document.getElementById("messaggioTransizione");
     scritta.style.display = "block";
     scritta.classList.add("scritta-lenta");
 
-    // FASE 3: dopo 2.5s la scritta accelera
     setTimeout(() => {
         scritta.classList.remove("scritta-lenta");
         scritta.classList.add("scritta-veloce");
     }, 2500);
 
-    // FASE 4: redirect dopo l’uscita veloce
     setTimeout(() => {
         window.location.href = "seconda.html";
     }, 3000);
 });
-
