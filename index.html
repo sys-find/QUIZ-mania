@@ -1,121 +1,201 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <title>QUIZ mania</title>
-    <link rel="stylesheet" href="./stile.css">
-
-    <style>
-        body {
-            background: white;
-            color: black;
-            font-family: Arial, sans-serif;
-            transition: background 0.3s, color 0.3s;
-            text-align: center;
-            padding-top: 60px;
-        }
-
-        .dark {
-            background: #1e1e1e;
-            color: white;
-        }
-
-        button {
-            padding: 12px 22px;
-            font-size: 18px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            background: #4a90e2;
-            color: white;
-            transition: 0.2s;
-        }
-
-        button:hover {
-            background: #357ab8;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz-mania - La sfida definitiva 3D</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Icone FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+<body class="dark-theme glass-enabled animations-enabled">
 
-<!-- QUI PARTE GIÀ IN MODALITÀ SCURA -->
-<body class="dark">
+  <!-- CANVAS DI SFONDO PER PARTICELLE -->
+  <canvas id="particles-canvas"></canvas>
 
-    <script>
-        const body = document.body;
-        function toggleTheme() {
-            body.classList.toggle("dark");
-        }
-    </script>
-
-<div id="schermata1">
-
-    <h1 class="cioccolato">BENVENUTO IN QUIZ MANIA SIGNORE</h1>
-    <h2 class="battuta">Qui le assicureremo un divertimento assicurato dove potrà confrontare i suoi risultati su una bellissima classifica a livello mondiale!</h2>
-
-    <a class="bianco" id="inizioQuizBtn">
-        Vuoi iniziare il quiz subito?Niente tutorial? Cliccami!
-    </a>
-
-    <hr/>
-
-    <!-- BOX CONFIGURAZIONE SITO -->
-    <div class="linea_verticale">
-        <h3>Configurazione sito:</h3>
-        <h4>Qui puoi scegliere se avere un tema scuro o chiaro</h4>
-
-        <!-- BOTTONE DENTRO IL BOX -->
-        <button onclick="toggleTheme()">Clicca e cambia!</button>
+  <!-- HEADER / NAVBAR GLASS -->
+  <header class="navbar glass-card">
+    <div class="logo">
+      <i class="fa-solid fa-brain logo-icon"></i>
+      <span>Quiz<span class="highlight">-mania</span></span>
     </div>
-
-    <p>questo e un tutorial...Una introduzione a quello che ti aspetterà!</p>
-    <p>questo e un c</p>
-
-    <br/>
-
-    <img class="immagine" src="./images.jpg" onclick="document.getElementById('suono').play()">
-
-    <ol class="cane">
-        <a class="cioccolato" href="./video.html">Cliccami</a>
-        <li>Spolverone</li>
-        <li>Armandone il dormiglione</li>
-        <li>Antonietta la vecchietta</li>
-    </ol>
-    
-    <input type="text" id="campo" class="cioccolato2" placeholder="Indovina il nome del cane">
-    <button class="bottone" a()">Invia</button>
-
-    <p id="risultato"></p>
-
-    <audio id="vittoria">
-        <source src="./vittoria.mp3" type="audio/mpeg">
-    </audio>
-    
-    <audio id="suono">
-        <source src="./sound.mp3" type="audio/mpeg">
-    </audio>
-
-    <audio id="suonoInizio">
-        <source src="./transition.mp3" type="audio/mpeg">
-    </audio>
-
-    <div id="messaggioTransizione" style="
-        display:none;
-        position:fixed;
-        top:50%;
-        left:50%;
-        transform:translate(-50%, -50%);
-        color:white;
-        font-size:30px;
-        font-family:Impact;
-        text-align:center;
-        z-index:9999;
-    ">
-        il tutorial finisce qua...<br>Buon quiz!
+    <div class="header-actions">
+      <button id="settings-btn" class="icon-btn" title="Personalizza sito">
+        <i class="fa-solid fa-gear"></i>
+      </button>
     </div>
+  </header>
 
-</div>
+  <!-- POPUP DI PERSONALIZZAZIONE (MODALE LIQUID GLASS) -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-sliders"></i> Personalizzazione Avanzata</h2>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      
+      <div class="modal-body custom-scroll">
+        
+        <!-- Selezione Tema -->
+        <div class="setting-section">
+          <label class="setting-title"><i class="fa-solid fa-palette"></i> Tema del sito</label>
+          <div class="theme-options">
+            <button class="theme-btn active" data-theme="dark">Scuro</button>
+            <button class="theme-btn" data-theme="light">Chiaro</button>
+            <button class="theme-btn" data-theme="cyber">Cyberpunk</button>
+          </div>
+        </div>
 
-<script src="./script.js"></script>
+        <hr class="divider">
 
+        <!-- Gestione Moneta 3D & Fisica -->
+        <div class="setting-section">
+          <label class="setting-title"><i class="fa-solid fa-coins"></i> Fisica & Stile Moneta 3D</label>
+
+          <div class="setting-group">
+            <label for="coin-speed-range">Velocita di Rotazione Auto (Min: 0.5x - Max: 3.0x)</label>
+            <input type="range" id="coin-speed-range" min="0.5" max="3.0" step="0.1" value="1.0">
+          </div>
+
+          <div class="setting-group">
+            <label for="coin-friction-range">Inerzia Spinta (Rallentamento)</label>
+            <input type="range" id="coin-friction-range" min="0.90" max="0.99" step="0.01" value="0.95">
+          </div>
+
+          <div class="setting-group checkbox-group">
+            <label for="toggle-coin-glow">Effetto Bagliore (Glow)</label>
+            <input type="checkbox" id="toggle-coin-glow" class="toggle-switch" checked>
+          </div>
+
+          <button id="reset-coin-btn" class="action-btn"><i class="fa-solid fa-rotate-left"></i> Ripristina Posizione Moneta</button>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Gestione Liquid Glass & Grafica -->
+        <div class="setting-section">
+          <label class="setting-title"><i class="fa-solid fa-wine-glass-empty"></i> Stile Liquid Glass & Effetti</label>
+          <div class="setting-group checkbox-group">
+            <label for="toggle-glass-effect">Attiva effetto Vetro (Glassmorphism)</label>
+            <input type="checkbox" id="toggle-glass-effect" class="toggle-switch" checked>
+          </div>
+          <div class="setting-group">
+            <label for="glass-blur-range">Intensita Sfocatura (Blur)</label>
+            <input type="range" id="glass-blur-range" min="2" max="25" value="12">
+          </div>
+          <div class="setting-group checkbox-group">
+            <label for="toggle-particles">Effetto Particelle di Sfondo</label>
+            <input type="checkbox" id="toggle-particles" class="toggle-switch" checked>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENUTO PRINCIPALE -->
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <h1 class="hero-title">Benvenuto su <span class="highlight">Quiz-mania</span>!</h1>
+      <p class="subtitle">La piattaforma interattiva dove la conoscenza incontra la grafica 3D e il design moderno.</p>
+    </section>
+
+    <!-- QUIZ CARD CON MONETA 3D -->
+    <section class="welcome-quiz-card glass-card">
+      <div class="quiz-badge">Domanda di Benvenuto</div>
+      <h2>Come si chiama questa moneta?</h2>
+      <p class="hint-text"><i class="fa-solid fa-hand-pointer"></i> Spingi o trascina la moneta per farla ruotare. Rallentera fino a tornare alla posizione iniziale.</p>
+      
+      <!-- CONTENITORE MONETA 3D -->
+      <div class="coin-wrapper">
+        <div class="coin-3d gold-theme glow-active" id="coin-element">
+          <div class="coin-face coin-front">
+            <div class="coin-inner">
+              <span class="currency-symbol">1€</span>
+            </div>
+          </div>
+          <div class="coin-edge"></div>
+          <div class="coin-face coin-back">
+            <div class="coin-inner">
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPZIONI DI RISPOSTA -->
+      <div class="answers-grid">
+        <button class="answer-btn glass-btn" data-correct="false">1 Centesimo</button>
+        <button class="answer-btn glass-btn" data-correct="true">1 Euro</button>
+        <button class="answer-btn glass-btn" data-correct="false">1 Dollaro</button>
+        <button class="answer-btn glass-btn" data-correct="false">50 Centesimi</button>
+      </div>
+
+      <!-- MESSAGGIO DI FEEDBACK -->
+      <div id="feedback-message" class="feedback hidden"></div>
+    </section>
+
+    <!-- SEZIONE SUL SITO / CHI SIAMO -->
+    <section class="about-section glass-card">
+      <h2><i class="fa-solid fa-circle-info highlight"></i> Cos'e Quiz-mania?</h2>
+      <p>Quiz-mania e una web app innovativa progettata per offrire un'esperienza di gioco fluida, coinvolgente e altamente personalizzabile. Combinando componenti responsive in stile <strong>Liquid Glass</strong> con elementi fisici <strong>3D</strong>, trasformiamo ogni quiz in un'esperienza interattiva visivamente curata.</p>
+      <div class="about-grid">
+        <div class="about-item">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <h4>Fisica & Interattivita</h4>
+          <p>La nostra moneta 3D risponde alle tue interazioni con accelerazione e attrito calcolati in tempo reale.</p>
+        </div>
+        <div class="about-item">
+          <i class="fa-solid fa-sliders"></i>
+          <h4>Personalizzazione Totale</h4>
+          <p>Cambia temi, adatta l'effetto vetro e regola ogni singola animazione.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO CARDS -->
+    <section class="info-section">
+      <div class="info-card glass-card">
+        <div class="icon-wrapper">
+          <i class="fa-solid fa-bolt info-icon"></i>
+        </div>
+        <h3>Veloce e Funzionale</h3>
+        <p>Sfide rapide con grafiche di ultima generazione e risposta istantanea.</p>
+      </div>
+      <div class="info-card glass-card">
+        <div class="icon-wrapper">
+          <i class="fa-solid fa-trophy info-icon"></i>
+        </div>
+        <h3>Classifiche</h3>
+        <p>Connettiti per registrare i tuoi punteggi e scalare le vette della community.</p>
+      </div>
+      <div class="info-card glass-card">
+        <div class="icon-wrapper">
+          <i class="fa-solid fa-layer-group info-icon"></i>
+        </div>
+        <h3>Tante Categorie</h3>
+        <p>Dalla tecnologia alla storia, dalla scienza al cinema: c'è un quiz per tutti.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="login-banner glass-card">
+      <div class="login-info">
+        <i class="fa-solid fa-user-lock"></i>
+        <span>Puoi giocare subito, ma effettua il login per salvare i tuoi progressi!</span>
+      </div>
+      <button id="login-btn" class="login-btn">Accedi / Registrati</button>
+    </div>
+    <div class="footer-credits">
+      <p>&copy; 2026 Quiz-mania. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
